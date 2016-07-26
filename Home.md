@@ -17,4 +17,4 @@ These are transport questions, as an intentional design decision this project fo
 This repo _will_ include a loop back transport for testing purposes, and there is a plan to implement web workers in the very near future, but otherwise yes.  This allows you the possibility to work with almost any configuration you can come up with and it will work and lots of combinations of libraries without introducing dependencies.
 
 ### Which browsers/servers are supported?
-Coterminous uses ES6 features and as such will only work natively on browsers/servers that support ES6 such as Chrome, Firefox, and Node 6
+Coterminous uses ES6 so will only work natively on browsers/servers that support ES6 such as Chrome, Firefox, and Node 6.  It does use webpack to consolidate the published version into a single file though so you don't need to worry about module support.  If you want to use Coterminous on older platforms you will need to use a transpiler such as [Babel](https://babeljs.io/) or [Traceur](https://github.com/google/traceur-compiler/wiki/Getting-Started) to convert it to ES5.
