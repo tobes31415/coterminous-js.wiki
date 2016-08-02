@@ -12,7 +12,7 @@ Coterminous allows JavaScript environments to pass Objects, Dates, RegExps, Func
 Yes :-)
 
 ### How do I Install it?
-You can add it to your project via bower, or npm depending which is more appropriate for your project.  Here is an [example](https://github.com/tobes31415/coterminous-js/blob/master/examples/SharedWorker/index.html) of how you might use it.
+You can add it to your project via bower, or npm depending which is more appropriate for your project. 
 
 * bower install coterminous-js --save
 * npm install coterminous-js --save
