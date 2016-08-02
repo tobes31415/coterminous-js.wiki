@@ -1,5 +1,5 @@
 ### What's it do?
-Coterminous allows JavaScript environments to pass objects, Dates, RegExps, Functions, Promises, Subscriptions, and all the primitives back and forth as if they were running locally.
+Coterminous allows JavaScript environments to pass objects, Dates, RegExps, Functions, Promises, Subscriptions, and all the primitives back and forth as if they were running locally.  It even supports sending graphs with Cycles!
 
 * browser tab <--> browser tab
 * browser tab <--> server
