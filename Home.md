@@ -17,6 +17,25 @@ You can add it to your project via bower, or npm depending which is more appropr
 * bower install coterminous-js --save
 * npm install coterminous-js --save
 
+### How do I use it?
+Typically you define a root namespace on one or both sides of a connection  
+```
+Coterminous.root({
+   hello : function ( ) { return "world"; }
+});
+```   
+Then you create your transport   
+``` var transport = Coterminous_MessagePort( messagePort ); ```   
+Then you connect
+```
+Coterminous.connectTransport(transport);
+or
+Coterminous.connect(transport).then(function(remoteInterface)
+{
+    remoteInterface.hello().then(Do other stuff);
+});
+```
+
 ### How Performant is it?  Can I use this in Production?
 Coterminous significantly reduces the up front Dev and Maintenance cost compared to traditional RPC solutions in exchange for increased run time processing and memory use.  Beyond that keep in mind that any exchange between contexts requires at least one, sometimes two messages.  Coterminous tries to cut down on superfluous messages but if you make one million function calls, that's still a lot of messages.  You will probably get significantly more performance gains by considering how you are structuring your api calls to reduce chatter and flatten dependencies then by shaving a few ms off of a parsing function.
 
