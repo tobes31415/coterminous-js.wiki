@@ -13,7 +13,9 @@ actual.getTime: function
 ###RegExp
 actual: object   
 actual.test: function  
-actual.exec: function
+actual.exec: function  
+actual.source: string  
+actual.flags: string
 
 ###Promise  
 actual: object   
