@@ -25,7 +25,9 @@ Coterminous.root({
 });
 ```   
 Then you create your transport   
-``` var transport = Coterminous_MessagePort( messagePort ); ```   
+``` 
+var transport = Coterminous_MessagePort( messagePort ); 
+```   
 Then you connect
 ```
 Coterminous.connectTransport(transport);
