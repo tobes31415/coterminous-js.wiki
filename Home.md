@@ -17,7 +17,13 @@ You can add it to your project via bower, or npm depending which is more appropr
 * bower install coterminous-js --save
 * npm install coterminous-js --save
 
-### Where does the code execute?
+### How Performant is it?  Can I use this in Production?
+Coterminous significantly reduces the up front Dev and Maintenance cost compared to traditional RPC solutions in exchange for increased run time processing and memory use.  Beyond that keep in mind that any exchange between contexts requires at least one, sometimes two messages.  Coterminous tries to cut down on superfluous messages but if you make one million function calls, that's still a lot of messages.  You will probably get significantly more performance gains by considering how you are structuring your api calls to reduce chatter and flatten dependencies then by shaving a few ms off of a parsing function.
+
+To communicate between tabs on a desktop computer, Coterminous would definitely be a good option.
+To communicate between tabs via a node server, might still be an ok option but you'd want to minimize the breadth of the api and/or consider load balancing options if you'll have lots of clients.  (Coterminous should work if you use sticky load balancing)
+
+### Where do functions actually execute?
 Functions always execute in the context that they were defined.  Proxies will be automatically created when you pass a function reference between contexts.  Invoking the proxy will send a message to the originating context that includes the arguments and the result will be sent back to the proxy once execution is complete.  If you return a promise, the response will delay until your promise resolves/rejects.  Coterminous uses [duck typing](https://github.com/tobes31415/coterminous-js/wiki/Duck-Typing) So you are not restricted to any one specific Promise implementation
 
 ### How do synchronous calls work?  Do they block somehow?
