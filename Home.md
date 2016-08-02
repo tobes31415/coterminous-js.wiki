@@ -1,5 +1,15 @@
 ### What's it do?
-Coterminous allows two JavaScript environments to pretend as if they are side by side, calling functions back and forth, passing promises and events just like regular JavaScript even if they are separated.   This could be scenarios such as between browser tabs, between web workers, browser/server, browsers on different computers, multiple browser tabs on different computers conntected to a server via web workers using socket connections all passing objects like neighbors.  It would even work if you shipped a physical USB stick back and forth sneaker net style.
+Coterminous allows JavaScript environments to pass objects, Dates, RegExps, Functions, Promises, and events back and forth as if they were running locally.
+
+* browser tab <--> browser tab
+* browser tab <--> server
+* browser tab <--> web worker
+* browser tab <--> web worker <--> another browser tab
+* browser tab <--> web worker <--> server <--> another web worker on a different computer <--> another browser tab
+* two computers not connected to the internet, passing information back and forth via sneaker net
+
+### Where does the code execute?
+Functions always execute in the context that they were defined.  Proxies will be automatically created when you pass a function reference between contexts.  Invoking the proxy will send a message to the originating context that includes the arguments and the result will be sent back to the proxy once execution is complete.  If you return a promise, the response will delay until your promise resolves/rejects.
 
 ### How do synchronous calls work?  Does it block somehow?
 Nope, All function calls are asynchronous and use promises to signal completion.  You can write synchronous functions locally but when executed via the interface the output will be automatically wrapped to capture output or error messages
