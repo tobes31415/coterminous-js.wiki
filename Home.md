@@ -5,16 +5,23 @@ Coterminous allows two JavaScript environments to pretend as if they are side by
 Nope, All function calls are asynchronous and use promises to signal completion.  You can write synchronous functions locally but when executed via the interface the output will be automatically wrapped to capture output or error messages
 
 ### Is it ready to use?
-It should be ready for playing with by August 1st, 2016
+Yes :-)
 
 ### Why only JavaScript?
 Technically it would work with other languages too as long as they supported storing function references as variables.  You could make it work with the spec once posted, but the current focus of this project is on JavaScript
 
-### How do I connect it with sockets/web workers/something else?
-These are transport questions; as an intentional design decision, this project focuses on the mechanics of making two JavaScript environments work together and leaves the transports up to the developer.  Creating the transport is super easy and you can use any other libraries to do the heavy lifting.  A transport is an object that has a send function accepting a single JSON object, a receive event which outputs a single JSON object, a disconnect function which hints a transport should shut down, and a disconnected event that signals when a transport has been shut down.
+### How do I connect it with sockets/rest/something else?
+Coterminous focuses on making JavaScript environments work together and leaves the transports up to the developer.
+The developer knows more about the specifics of their project, trying to account for all the possibilities would create bloat and still probably not meet your needs.  The transport interface is just four pieces:
+* a send function accepting a single JSON object, 
+* a receive event which outputs a single JSON object, 
+* a disconnect function which hints a transport should shut down, 
+* and a disconnected event that signals when a transport has been shut down.
 
-### Seriously?  I have to do that myself?
-This repo _will_ include a loop back transport for testing purposes, and there is a plan to implement web workers in the very near future, but otherwise yes.  This allows you the possibility to work with almost any configuration you can come up with and it will work and lots of combinations of libraries without introducing dependencies.
+### Seriously?  I have to do build the transport layer myself?
+Yeah, but it's ok; check out this [example](https://github.com/tobes31415/coterminous-js-messageport/blob/master/src/messagePort.js). It's mostly formatting and error handling, the real work is tiny. Here are two pre-built transports which you can use directly, or as examples to get you started 
+* [loop-back transport](https://github.com/tobes31415/coterminous-js-loopback) for testing purposes, and 
+* [MessagePort Transport](https://github.com/tobes31415/coterminous-js-messageport) for use with web workers.  
 
 ### Which browsers/servers are supported?
 Coterminous uses ES6 so will only work natively on browsers/servers that support ES6 such as Chrome, Firefox, and Node 6.  It does use webpack to consolidate the published version into a single file though so you don't need to worry about module support.  If you want to use Coterminous on older platforms you will need to use a transpiler such as [Babel](https://babeljs.io/) or [Traceur](https://github.com/google/traceur-compiler/wiki/Getting-Started) to convert it to ES5.
