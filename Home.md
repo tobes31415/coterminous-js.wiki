@@ -1,5 +1,5 @@
 ### What's it do?
-Coterminous allows JavaScript environments to pass objects, Dates, RegExps, Functions, Promises, and events back and forth as if they were running locally.
+Coterminous allows JavaScript environments to pass objects, Dates, RegExps, Functions, Promises, events, and all the primitives back and forth as if they were running locally.
 
 * browser tab <--> browser tab
 * browser tab <--> server
@@ -8,21 +8,20 @@ Coterminous allows JavaScript environments to pass objects, Dates, RegExps, Func
 * browser tab <--> web worker <--> server <--> another web worker on a different computer <--> another browser tab
 * two computers not connected to the internet, passing information back and forth via sneaker net
 
-### Where does the code execute?
-Functions always execute in the context that they were defined.  Proxies will be automatically created when you pass a function reference between contexts.  Invoking the proxy will send a message to the originating context that includes the arguments and the result will be sent back to the proxy once execution is complete.  If you return a promise, the response will delay until your promise resolves/rejects.
-
-### How do synchronous calls work?  Does it block somehow?
-Nope, All function calls are asynchronous and use promises to signal completion.  You can write synchronous functions locally but when executed via the interface the output will be automatically wrapped to capture output or error messages
-
 ### Is it ready to use?
 Yes :-)
+
+### Where does the code execute?
+Functions always execute in the context that they were defined.  Proxies will be automatically created when you pass a function reference between contexts.  Invoking the proxy will send a message to the originating context that includes the arguments and the result will be sent back to the proxy once execution is complete.  If you return a promise, the response will delay until your promise resolves/rejects.  Coterminous uses [duck typing](https://github.com/tobes31415/coterminous-js/wiki/Duck-Typing) So you are not restricted to any one specific Promise implementation
+
+### How do synchronous calls work?  Do they block somehow?
+Nope, All function calls are asynchronous and use promises to signal completion.  You can write synchronous functions locally but when executed via Coterminous the output will be automatically wrapped to capture output or error messages asynchronously.
 
 ### Why only JavaScript?
 Technically it would work with other languages too as long as they supported storing function references as variables.  You could make it work with the spec once posted, but the current focus of this project is on JavaScript
 
 ### How do I connect it with sockets/rest/something else?
-Coterminous focuses on making JavaScript environments work together and leaves the transports up to the developer.
-The developer knows more about the specifics of their project, trying to account for all the possibilities would create bloat and still probably not meet your needs.  The transport interface is just four pieces:
+Coterminous focuses on making JavaScript environments work together and leaves the transports up to the developer.  Trying to account for all the possibilities would create bloat and still probably not meet your needs.  The transport interface uses [duck typing](https://github.com/tobes31415/coterminous-js/wiki/Duck-Typing), and is just four pieces, so you can easily make it for your specific needs.
 * a send function accepting a single JSON object, 
 * a receive event which outputs a single JSON object, 
 * a disconnect function which hints a transport should shut down, 
