@@ -11,6 +11,12 @@ Coterminous allows JavaScript environments to pass objects, Dates, RegExps, Func
 ### Is it ready to use?
 Yes :-)
 
+### How do I Install it?
+You can add it to your project via bower, or npm depending which is more appropriate for your project.  Here is an [example](https://github.com/tobes31415/coterminous-js/blob/master/examples/SharedWorker/index.html) of how you might use it.
+
+* bower install coterminous-js --save
+* npm install coterminous-js --save
+
 ### Where does the code execute?
 Functions always execute in the context that they were defined.  Proxies will be automatically created when you pass a function reference between contexts.  Invoking the proxy will send a message to the originating context that includes the arguments and the result will be sent back to the proxy once execution is complete.  If you return a promise, the response will delay until your promise resolves/rejects.  Coterminous uses [duck typing](https://github.com/tobes31415/coterminous-js/wiki/Duck-Typing) So you are not restricted to any one specific Promise implementation
 
