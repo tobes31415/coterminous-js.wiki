@@ -52,11 +52,11 @@ Nope, All function calls are asynchronous and use promises to signal completion.
 Technically it would work with other languages too as long as they supported storing function references as variables.  You could make it work with the spec once posted, but the current focus of this project is on JavaScript
 
 ### How do I connect it with sockets/rest/something else?
-Coterminous focuses on making JavaScript environments work together and leaves the transports up to the developer.  Trying to account for all the possibilities would create bloat and still probably not meet your needs.  The transport interface uses [duck typing](https://github.com/tobes31415/coterminous-js/wiki/Duck-Typing), and is just four pieces, so you can easily make it for your specific needs.
+Coterminous focuses on making JavaScript environments work together and leaves the transports up to the developer.  Trying to account for all the possibilities would create bloat and still probably not meet the needs of your project.  The transport interface uses [duck typing](https://github.com/tobes31415/coterminous-js/wiki/Duck-Typing), and is just four pieces, so you can easily make the transport that's right for you.  Transports have:
 * a send function accepting a single JSON object, 
-* a receive event which outputs a single JSON object, 
+* a receive subscription which outputs a single JSON object, 
 * a disconnect function which hints a transport should shut down, 
-* and a disconnected event that signals when a transport has been shut down.
+* and a disconnected subscription that signals when a transport has been shut down.
 
 ### Seriously?  I have to do build the transport layer myself?
 Yeah, but it's ok; check out this [example](https://github.com/tobes31415/coterminous-js-messageport/blob/master/src/messagePort.js). It's mostly formatting and error handling, the real work is tiny. Here are two pre-built transports which you can use directly, or as examples to get you started 
