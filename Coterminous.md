@@ -2,7 +2,7 @@
 > kōˈtərmənəs
 > 
 > adjective
->    having the same boundaries or extent in space, time, or meaning.
+>    having the same boundaries or extent in space, time, or meaning. [[Google](https://www.google.ca/webhp?sourceid=chrome-instant&rlz=1C1CHBF_enCA698CA698&ion=1&espv=2&ie=UTF-8#q=define%3A%20coterminous)]
 
 ### What's it do?
 Coterminous allows JavaScript environments to pass Objects, Dates, RegExps, Functions, Promises, Subscriptions, and all the primitives back and forth as if they were running locally.  It even supports sending graphs with Cycles!
