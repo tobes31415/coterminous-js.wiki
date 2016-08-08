@@ -1,3 +1,9 @@
+> **co·ter·mi·nous**  
+> kōˈtərmənəs
+> 
+> adjective
+>    having the same boundaries or extent in space, time, or meaning.
+
 ### What's it do?
 Coterminous allows JavaScript environments to pass Objects, Dates, RegExps, Functions, Promises, Subscriptions, and all the primitives back and forth as if they were running locally.  It even supports sending graphs with Cycles!
 
