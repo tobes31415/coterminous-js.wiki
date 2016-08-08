@@ -51,7 +51,7 @@ Functions always execute in the context that they were defined.  Proxies will be
 Nope, All function calls are asynchronous and use promises to signal completion.  You can write synchronous functions locally but when executed via Coterminous the output will be automatically wrapped to capture output or error messages asynchronously.
 
 ### Why only JavaScript?
-Technically it would work with other languages too as long as they supported storing function references as variables.  You could make it work with the spec once posted, but the current focus of this project is on JavaScript
+Technically it would work with other languages too as long as they supported reflection and storing function references as variables.  You could make it work with the spec once posted, but the current focus of this project is on JavaScript
 
 ### How do I connect it with sockets/rest/something else?
 Coterminous focuses on making JavaScript environments work together and leaves the transports up to the developer.  Trying to account for all the possibilities would create bloat and still probably not meet the needs of your project.  The transport interface uses [duck typing](https://github.com/tobes31415/coterminous-js/wiki/Duck-Typing), and is just four pieces, so you can easily make the transport that's right for you.  Transports have:
