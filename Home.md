@@ -44,7 +44,7 @@ Coterminous.connect(transport).then(function(remoteInterface)
 });
 ```
 
-### How Performant is it?  Can I use this in Production?
+### How Performant is it?
 Coterminous significantly reduces the up front Dev and Maintenance cost compared to traditional RPC solutions in exchange for increased run time processing and memory use.  Beyond that keep in mind that any exchange between contexts requires at least one, sometimes two messages.  Coterminous tries to cut down on superfluous messages but if you make one million function calls, that's still a lot of messages.  You will probably get significantly more performance gains by considering how you are structuring your api calls to reduce chatter and flatten dependencies then by shaving a few ms off of a parsing function.
 
 To communicate between tabs on a desktop computer, Coterminous would definitely be a good option.
